@@ -7,16 +7,15 @@ public:
         if(row>=0 && row<n && col>=0 && col<m) return true;
         return false;
     }
-    void dfs(vector<vector<char>> &a, int r, int c, vector<vector<int>> &vis, int n, int m) {
-        vis[r][c] = 1;
+    void dfs(vector<vector<char>> &a, int r, int c, int n, int m) {
         a[r][c] =  '#';
 
         for(int i=0; i<4; i++) {
             int row = r + x[i];
             int col = c + y[i];
 
-            if(valid(row,col, n, m) && a[row][col]=='O' && vis[row][col]==0) {
-                dfs(a, row, col, vis, n, m);
+            if(valid(row, col, n, m) && a[row][col]=='O') {
+                dfs(a, row, col, n, m);
             }
         }
         return;
@@ -26,15 +25,15 @@ public:
         if(board.empty()) return;
         int n = board.size();
         int m = board[0].size();
-        vector<vector<int>> vis(n, vector<int>(m, 0));
-        
 
         for(int i=0; i<n; i++) {
-            for(int j=0; j<m; j++) {
-                if((i==n-1 || j==m-1 ||i==0 || j==0) && board[i][j]=='O' && vis[i][j]==0) {
-                    dfs(board, i, j, vis, n, m);
-                }
-            }
+            if(board[i][0]=='O') dfs(board, i, 0, n, m);
+            if(board[i][m-1]=='O') dfs(board, i, m-1, n, m);
+        }
+
+        for(int j=0; j<m; j++) {
+            if(board[0][j]=='O') dfs(board, 0, j, n, m);
+            if(board[n-1][j]=='O') dfs(board, n-1, j, n, m);
         }
 
         for(int i=0; i<n; i++) {
