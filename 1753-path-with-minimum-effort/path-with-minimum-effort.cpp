@@ -19,13 +19,15 @@ public:
         while(!pq.empty()) {
             auto p = pq.top();
             pq.pop();
-            
+
             int dis = p.first;
             int row = p.second.first;
             int col = p.second.second;
 
             if(dis > res[row][col]) continue;
-
+            
+            if(row == n-1 && col == m-1) return dis;
+            
             for(int i=0; i<4; i++) {
                 int r = row + x[i];
                 int c = col + y[i];
