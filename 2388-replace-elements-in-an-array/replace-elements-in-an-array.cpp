@@ -9,8 +9,12 @@ public:
         for(int i=0; i<operations.size(); i++) {
             int n1 = operations[i][0];
             int n2 = operations[i][1];
-            m[n2] = m[n1];
-            nums[m[n1]] = n2;
+            
+            int idx = m[n1];
+            nums[idx] = n2;
+
+            m[n2] = idx;
+            m.erase(n1);
         }
         return nums;
     }
