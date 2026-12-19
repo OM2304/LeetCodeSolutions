@@ -1,19 +1,22 @@
 class Solution {
 public:
-    int fun(vector<int> &nums, int i, int n, int free, vector<vector<int>> &dp) {
-        if(i==n) return 0;
+    unordered_map<int, int> dp;
+    int fun(vector<int> &nums, int i, int n) {
+        if(i==n) return nums[i];
+        if(i>n) return 0;
 
-        if(dp[i][free] != -1) return dp[i][free];
+        if(dp.find(i)!=dp.end()) return dp[i];
 
-        if(free==0) return dp[i][free] = fun(nums, i+1, n, 1, dp);
-
-        int c1 = nums[i] + fun(nums, i+1, n, 0, dp);
-        int c2 = fun(nums, i+1, n, 1, dp);
-        return dp[i][free] = max(c1, c2);
+        int a1 =  fun(nums, i+2, n);
+        int a2 =  fun(nums, i+3, n);
+        int ans = nums[i] + max(a1, a2);
+        dp[i] = ans;
+        return ans;
     }
     int rob(vector<int>& nums) {
         int n = nums.size();
-        vector<vector<int>> dp (n, vector<int> (2, -1));
-        return fun(nums, 0, n, 1, dp);
+        int a1 = fun(nums, 0, n-1);
+        int a2 = fun(nums, 1, n-1);
+        return max(a1, a2);
     }
 };
